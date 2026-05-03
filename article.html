@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspek Matematika dalam Rumah Adat Wajo</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+
+<style>
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.98);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes pageLeave {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-35px) scale(0.98);
+    filter: blur(3px);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: pageEnter 650ms ease both;
+}
+
+.page-transition.is-leaving {
+  animation: pageLeave 450ms ease both;
+}
+
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0);
+  pointer-events: none;
+  transition: background 450ms ease;
+  z-index: 9999;
+}
+
+.page-overlay.is-active {
+  background: rgba(24, 24, 27, 0.08);
+}
+
+.pressable {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100vh;
+  padding: 110px 24px 24px;
+  background: #f7f1e8;
+  border-right: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 20px 0 50px rgba(120, 53, 15, 0.12);
+  transform: translateX(-100%);
+  transition: transform 350ms ease;
+  z-index: 48;
+  overflow-y: auto;
+}
+
+.side-menu.open {
+  transform: translateX(0);
+}
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0);
+  pointer-events: none;
+  transition: background 350ms ease;
+  z-index: 40;
+}
+
+.menu-backdrop.open {
+  background: rgba(24, 24, 27, 0.22);
+  pointer-events: auto;
+}
+
+.menu-link {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-weight: 600;
+  color: #3f3f46;
+  transition: background 250ms ease, color 250ms ease, transform 250ms ease;
+}
+
+.menu-link:hover {
+  background: #fef3c7;
+  color: #92400e;
+  transform: translateX(4px);
+}
+
+.article-header {
+  animation: fadeSlideUp 650ms ease both;
+}
+
+.content {
+  animation: fadeSlideUp 850ms ease both;
+  animation-delay: 120ms;
+}
+
+.content h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #92400e;
+  border-bottom: 4px solid #b45309;
+  padding-bottom: 10px;
+  margin-top: 45px;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+.content h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #b45309;
+  border-left: 6px solid #b45309;
+  padding-left: 14px;
+  margin-top: 30px;
+  margin-bottom: 12px;
+}
+
+.content p {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  margin-bottom: 16px;
+  color: #27272a;
+  text-align: justify;
+}
+
+.content ul {
+  margin-left: 24px;
+  margin-bottom: 18px;
+  list-style-type: disc;
+}
+
+.content li {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #27272a;
+}
+
+.concept-source {
+  margin: 8px 0 14px 0;
+  color: #92400e !important;
+  font-size: 0.98rem !important;
+  font-weight: 600;
+  background: #fef3c7;
+  border-left: 5px solid #b45309;
+  padding: 12px 16px;
+  border-radius: 12px;
+}
+
+.formula-inline {
+  margin: 22px 0;
+  padding: 18px;
+  background: #fff7ed;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-left: 6px solid #b45309;
+  border-radius: 16px;
+}
+
+.formula-inline p {
+  margin: 10px 0;
+}
+
+.formula-inline .math {
+  margin: 14px 0 18px 0;
+  font-size: 1.08rem;
+}
+
+figure {
+  margin: 25px 0;
+}
+
+figure img {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid #f3d19c;
+  box-shadow: 0 16px 35px rgba(120, 53, 15, 0.12);
+  display: block;
+}
+
+figcaption {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #92400e;
+  margin-top: 10px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .side-menu {
+    width: 260px;
+    padding: 105px 20px 24px;
+  }
+
+  .content h2 {
+    font-size: 1.55rem;
+  }
+
+  .content h3 {
+    font-size: 1.25rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+  }
+}
+</style>
+</head>
+
+<body class="bg-[#f7f1e8] text-zinc-800 antialiased page-transition">
+
+<header class="article-header sticky top-0 z-50 border-b border-amber-200/70 bg-[#f7f1e8]/95 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+
+    <div class="flex items-center gap-4">
+      <button 
+        id="menuBtn"
+        type="button"
+        class="pressable inline-flex h-12 w-12 items-center justify-center rounded-xl border border-amber-200 bg-white/80 text-zinc-800 shadow-sm hover:bg-amber-100 transition relative z-50"
+        aria-label="Buka menu"
+      >
+        <span id="menuIcon" class="text-3xl leading-none">☰</span>
+      </button>
+
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold text-zinc-900">
+          Rumah Adat Wajo
+        </h1>
+        <p class="text-xs tracking-[0.25em] text-amber-700">
+          Artikel Matematika
+        </p>
+      </div>
+    </div>
+
+    <img 
+      src="assets/images/logo.png" 
+      alt="Logo Lembaga"
+      class="h-12 w-12 object-contain shrink-0"
+    >
+  </div>
+</header>
+
+<div id="menuBackdrop" class="menu-backdrop"></div>
+
+<aside id="mobileMenu" class="side-menu">
+  <nav class="flex flex-col gap-3 text-sm font-semibold text-zinc-700">
+    <a href="index.html" class="menu-link">Beranda</a>
+    <a href="vtour.html" class="menu-link">Tur Virtual</a>
+    <a href="article.html" class="menu-link">Artikel Matematika</a>
+    <a href="projectivegeometri.html" class="menu-link">Projective Geometry</a>
+    <a href="3dmodel.html" class="menu-link">3D Desain</a>
+    <a href="videodrone.html" class="menu-link">Video Drone</a>
+  </nav>
+</aside>
+
+<main class="max-w-5xl mx-auto px-6 py-12 content">
+
+  <section class="text-center mb-14">
+    <p class="inline-flex items-center justify-center rounded-full border border-amber-500 px-5 py-2 text-sm md:text-base font-semibold tracking-[0.25em] text-amber-800 mb-6 text-center">
+      ETNOMATEMATIKA RUMAH ADAT WAJO
+    </p>
+
+    <h1 class="text-4xl md:text-6xl font-extrabold text-amber-900 leading-tight mb-6">
+      Aspek Matematika dalam Rumah Adat Wajo
+    </h1>
+
+    <p class="text-lg md:text-xl text-amber-800 max-w-4xl mx-auto leading-relaxed text-center">
+      Mempelajari keterkaitan antara etnomatematika dan arsitektur pada Rumah Adat Wajo di kawasan Benteng Somba Opu.
+    </p>
+  </section>
+
+  <h2>1. Pendahuluan</h2>
+
+  <h3>1.A Latar Belakang</h3>
+
+  <p>
+    Rumah Adat Wajo yang berada di kawasan Benteng Somba Opu merupakan salah satu warisan budaya Sulawesi Selatan yang memiliki nilai historis dan edukatif, serta mengandung unsur-unsur ilmiah termasuk konsep matematika. Sebagai representasi arsitektur tradisional masyarakat Bugis, rumah adat ini memperlihatkan penerapan berbagai konsep geometri dalam bentuk bangun datar dan bangun ruang, seperti segitiga pada bagian atap, persegi pada jendela, serta balok pada struktur tangga dan tiang rumah. Melalui pendekatan etnomatematika, Rumah Adat Wajo dapat dikaji sebagai wujud integrasi antara budaya lokal dengan konsep-konsep matematika yang diterapkan dalam kehidupan masyarakat.
+  </p>
+
+  <p>
+    Selain itu, desain bangunan Rumah Adat Wajo menunjukkan adanya prinsip keteraturan, kesebangunan, simetri, dan proporsi yang tampak pada susunan tiang, pola dinding, serta bentuk atap yang tersusun secara sistematis. Karakteristik arsitektur rumah adat ini di kawasan miniatur budaya Benteng Somba Opu juga telah dikaji dari aspek bentuk, struktur, konstruksi, dan ornamen, yang memperlihatkan adanya pola-pola geometris dan ukuran yang terencana. Hal tersebut menunjukkan bahwa masyarakat tradisional telah menerapkan pemikiran matematis dalam proses perancangan bangunan, baik dari segi fungsi maupun estetika.
+  </p>
+
+  <p>
+    Dengan demikian, Rumah Adat Wajo di kawasan Benteng Somba Opu tidak hanya berfungsi sebagai simbol pelestarian budaya dan identitas daerah, tetapi juga sebagai sumber belajar kontekstual yang mampu menghubungkan unsur budaya dengan konsep matematika, khususnya dalam kajian etnomatematika. Pemanfaatan rumah adat sebagai objek kajian dapat membantu peserta didik memahami konsep matematika melalui konteks nyata yang dekat dengan lingkungan budaya mereka.
+  </p>
+
+  <h2>2. Pembahasan</h2>
+
+  <h3>2.A Simetri Lipat</h3>
+
+  <p class="concept-source"><strong>Ditemukan pada:</strong> bagian jendela Rumah Adat Wajo.</p>
+
+  <p>
+    Bagian jendela Rumah Adat Wajo menunjukkan pola yang menyerupai simetri lipat vertikal, karena bentuk pada sisi kiri dan kanan tampak sama dan seimbang jika dibagi oleh garis tengah dari atas ke bawah. Lengkungan di bagian atas, garis-garis pembatas, serta ornamen oval di tengah tersusun secara berpasangan dan saling mencerminkan, sehingga apabila dilipat pada sumbu vertikal, kedua bagian akan saling menutupi dengan tepat.
+  </p>
+
+  <p>
+    Pola ini mencerminkan konsep matematika berupa keseimbangan, keteraturan, dan kesamaan bentuk yang termasuk dalam materi geometri. Oleh karena itu, jendela Rumah Adat Wajo dapat dijadikan contoh nyata penerapan konsep simetri lipat dalam kajian etnomatematika.
+  </p>
+
+  <figure>
+    <img src="assets/images/02.jpg" alt="Konsep simetri lipat pada jendela Rumah Adat Wajo">
+    <figcaption>
+      Jendela Rumah Adat Wajo memperlihatkan simetri lipat vertikal, di mana sisi kiri dan kanan tampak seimbang dan saling mencerminkan terhadap sumbu tengah.
+    </figcaption>
+  </figure>
+
+  <div class="formula-inline">
+    <p><strong>Ilustrasi konsep simetri lipat:</strong></p>
+    <p class="math">$$\text{Sisi kiri} \equiv \text{Sisi kanan}$$</p>
+    <p class="math">$$\text{Jika dilipat pada sumbu vertikal, kedua sisi akan berimpit}$$</p>
+  </div>
+
+  <h3>2.B Bangun Datar</h3>
+
+  <h3>Atap Segitiga</h3>
+
+  <p class="concept-source"><strong>Ditemukan pada:</strong> rangka atap bagian depan rumah.</p>
+
+  <p>
+    Bagian atap Rumah Adat Wajo menunjukkan penerapan konsep matematika berupa bangun datar segitiga, yang tampak jelas pada bentuk rangka atap bagian depan. Bentuk ini menyerupai segitiga sama kaki, karena kedua sisi miringnya memiliki panjang yang sama dan bertemu pada satu titik puncak, sedangkan sisi bawahnya membentuk alas yang lurus.
+  </p>
+
+  <p>
+    Dalam kajian geometri, segitiga ini memiliki unsur-unsur seperti sisi, sudut, dan titik sudut yang dapat digunakan sebagai contoh nyata dalam pembelajaran matematika. Selain itu, bentuk segitiga pada atap juga mencerminkan keseimbangan dan kesimetrisan, sehingga menunjukkan bagaimana konsep matematika diterapkan secara alami dalam arsitektur tradisional Rumah Adat Wajo melalui pendekatan etnomatematika.
+  </p>
+
+  <figure>
+    <img src="assets/images/03.jpg" alt="Segitiga pada atap Rumah Adat Wajo">
+    <figcaption>
+      Bentuk atap depan Rumah Adat Wajo menyerupai segitiga sama kaki, yang menunjukkan konsep sisi, alas, tinggi, dan titik puncak dalam geometri.
+    </figcaption>
+  </figure>
+
+  <div class="formula-inline">
+    <p><strong>Rumus segitiga:</strong></p>
+    <p><strong>Luas segitiga</strong></p>
+    <p class="math">$$L = \frac{1}{2} \times a \times t$$</p>
+    <ul>
+      <li><strong>L</strong> = luas segitiga</li>
+      <li><strong>a</strong> = alas segitiga</li>
+      <li><strong>t</strong> = tinggi segitiga</li>
+    </ul>
+
+    <p>Jadi, luas segitiga dihitung dengan setengah kali alas kali tinggi.</p>
+
+    <p><strong>Contoh perhitungan:</strong></p>
+    <p>Misalnya alas segitiga 5 cm dan tinggi segitiga 7 cm, maka:</p>
+    <p class="math">$$L = \frac{1}{2} \times 5 \times 7 = 17{,}5 \text{ cm}^2$$</p>
+
+    <p><strong>Keliling segitiga</strong></p>
+    <p class="math">$$K = s_1 + s_2 + s_3$$</p>
+    <ul>
+      <li><strong>K</strong> = keliling segitiga</li>
+      <li><strong>s</strong> = sisi-sisi segitiga</li>
+    </ul>
+
+    <p><strong>Contoh perhitungan:</strong></p>
+    <p>Jika panjang sisi-sisinya 5 cm, 5 cm, dan 6 cm, maka:</p>
+    <p class="math">$$K = 5 + 5 + 6 = 16 \text{ cm}$$</p>
+  </div>
+
+  <h3>Dinding Persegi Panjang</h3>
+
+  <p class="concept-source"><strong>Ditemukan pada:</strong> bagian dinding rumah adat Wajo.</p>
+
+  <p>
+    Bagian dinding Rumah Adat Wajo memperlihatkan bentuk persegi panjang yang dapat diamati dengan jelas pada susunan bidang-bidang dindingnya. Bentuk ini menunjukkan adanya unsur panjang dan lebar yang tersusun secara teratur, sehingga dapat dijadikan contoh konkret dalam mempelajari bangun datar.
+  </p>
+
+  <p>
+    Persegi panjang merupakan salah satu bangun datar dasar dalam geometri yang memiliki dua pasang sisi sejajar dan sama panjang serta empat sudut siku-siku. Dalam konteks etnomatematika, bentuk persegi panjang pada dinding rumah adat memperlihatkan bagaimana konsep matematika hadir secara alami dalam bangunan tradisional.
+  </p>
+
+  <figure>
+    <img src="assets/images/04.jpg" alt="Persegi panjang pada dinding Rumah Adat Wajo">
+    <figcaption>
+      Bagian dinding Rumah Adat Wajo memperlihatkan bentuk persegi panjang yang dapat digunakan untuk mempelajari konsep panjang, lebar, luas, dan keliling.
+    </figcaption>
+  </figure>
+
+  <div class="formula-inline">
+    <p><strong>Luas persegi panjang</strong></p>
+    <p class="math">$$L = p \times l$$</p>
+    <ul>
+      <li><strong>L</strong> = luas persegi panjang</li>
+      <li><strong>p</strong> = panjang</li>
+      <li><strong>l</strong> = lebar</li>
+    </ul>
+
+    <p>Luas diperoleh dari panjang dikali lebar.</p>
+
+    <p><strong>Contoh perhitungan:</strong></p>
+    <p>Misalkan panjang 7 cm dan lebar 3 cm, maka:</p>
+    <p class="math">$$L = 7 \times 3 = 21 \text{ cm}^2$$</p>
+
+    <p><strong>Keliling persegi panjang</strong></p>
+    <p class="math">$$K = 2(p + l)$$</p>
+    <ul>
+      <li><strong>K</strong> = keliling</li>
+      <li><strong>p</strong> = panjang</li>
+      <li><strong>l</strong> = lebar</li>
+    </ul>
+
+    <p><strong>Contoh perhitungan:</strong></p>
+    <p class="math">$$K = 2(7 + 3) = 20 \text{ cm}$$</p>
+  </div>
+
+  <h3>2.C Konsep Pola Pengulangan dan Deret</h3>
+
+  <p class="concept-source"><strong>Ditemukan pada:</strong> hiasan jendela Rumah Adat Wajo.</p>
+
+  <p>
+    Bagian jendela Rumah Adat Wajo menunjukkan pola yang menyerupai pola pengulangan deret. Hiasan yang tampak pada jendela tersusun secara teratur dan berulang, sehingga membentuk ritme visual yang khas. Pola seperti ini merupakan salah satu contoh nyata bagaimana konsep keteraturan dan pengulangan dalam matematika dapat ditemukan pada unsur arsitektur tradisional.
+  </p>
+
+  <p>
+    Dalam pembelajaran matematika, pola pengulangan dan deret membantu peserta didik memahami hubungan antarunsur yang tersusun secara berurutan. Oleh karena itu, ornamen pada jendela Rumah Adat Wajo dapat dijadikan media kontekstual untuk menjelaskan konsep pola dan deret dalam etnomatematika.
+  </p>
+
+  <figure>
+    <img src="assets/images/05.jpg" alt="Pola pengulangan pada hiasan jendela Rumah Adat Wajo">
+    <figcaption>
+      Hiasan jendela Rumah Adat Wajo menunjukkan pola berulang yang tersusun secara teratur, sehingga dapat dikaitkan dengan konsep pola pengulangan dan deret.
+    </figcaption>
+  </figure>
+
+  <div class="formula-inline">
+    <p><strong>Ilustrasi pola pengulangan:</strong></p>
+    <p class="math">$$A,\; B,\; A,\; B,\; A,\; B,\; \dots$$</p>
+    <p>
+      Susunan tersebut menunjukkan adanya pola yang berulang secara teratur dan dapat dikembangkan menjadi konsep deret sederhana dalam matematika.
+    </p>
+  </div>
+
+  <h2>3. Kesimpulan</h2>
+
+  <p>
+    Rumah Adat Wajo memiliki keterkaitan yang erat dengan konsep matematika yang dapat diamati pada bentuk dan susunan bangunannya. Konsep simetri lipat terlihat pada bagian depan rumah, khususnya pada jendela dan ornamen yang memiliki bentuk seimbang antara sisi kiri dan kanan sehingga menunjukkan keselarasan visual.
+  </p>
+
+  <p>
+    Selain itu, terdapat konsep bangun datar seperti persegi panjang pada jendela dan dinding, serta segitiga pada bagian atap rumah. Tidak hanya itu, susunan elemen bangunan seperti pagar, jendela, atau motif ukiran yang tersusun secara berulang juga mencerminkan konsep pengulangan dan deret, karena pola tersebut muncul secara teratur dan berurutan.
+  </p>
+
+  <p>
+    Dengan demikian, Rumah Adat Wajo tidak hanya memiliki nilai budaya yang tinggi, tetapi juga menjadi contoh nyata penerapan konsep matematika dalam kehidupan sehari-hari. Rumah adat ini dapat dimanfaatkan sebagai sumber belajar kontekstual yang menghubungkan budaya lokal dengan pembelajaran geometri, sehingga peserta didik dapat memahami matematika secara lebih dekat, nyata, dan bermakna.
+  </p>
+
+  <h2>4. Daftar Pustaka</h2>
+
+  <ul>
+    <li>
+      Amalia, A. A. A. (2014). <em>Karakteristik arsitektur rumah adat Wajo di kompleks miniatur budaya Sulawesi Selatan Benteng Somba Opu Makassar</em>. Teknosains: Media Informasi Sains dan Teknologi, 8(2), 227–240. https://doi.org/10.24252/teknosains.v8i2.1911
+    </li>
+    <li>
+      Iskandar, R. S. F., Karjanto, N., Kusumah, Y. S., &amp; Ihsan, I. R. (2022). <em>A systematic literature review on ethnomathematics in geometry</em>. arXiv. https://arxiv.org/abs/2212.11788
+    </li>
+  </ul>
+
+</main>
+
+<footer class="mt-10 bg-zinc-900 text-zinc-300">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-3 text-sm text-center md:text-left">
+    <p>© 2025 · Rumah Adat Wajo</p>
+    <p>
+      <a 
+        href="https://rifanarrifki1179-dev.github.io/benteng_somba_opu/" 
+        target="_blank"
+        class="text-amber-400 hover:text-amber-300 underline underline-offset-4 transition"
+      >
+        Benteng Somba Opu
+      </a>
+    </p>
+  </div>
+</footer>
+
+<div id="pageOverlay" class="page-overlay"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const body = document.body;
+  const overlay = document.getElementById("pageOverlay");
+
+  const menuBtn = document.getElementById("menuBtn");
+  const menuIcon = document.getElementById("menuIcon");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const menuBackdrop = document.getElementById("menuBackdrop");
+
+  if (menuBtn && mobileMenu && menuIcon && menuBackdrop) {
+    menuBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      mobileMenu.classList.toggle("open");
+      menuBackdrop.classList.toggle("open");
+      body.classList.toggle("menu-open");
+
+      menuIcon.textContent = mobileMenu.classList.contains("open") ? "×" : "☰";
+    });
+
+    menuBackdrop.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      menuBackdrop.classList.remove("open");
+      body.classList.remove("menu-open");
+      menuIcon.textContent = "☰";
+    });
+  }
+
+  const links = document.querySelectorAll('a[href]:not([href^="#"]):not([target="_blank"])');
+
+  links.forEach(link => {
+    link.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+
+      if (!href || href.startsWith("javascript:")) return;
+
+      e.preventDefault();
+
+      body.classList.add("is-leaving");
+      if (overlay) overlay.classList.add("is-active");
+
+      setTimeout(() => {
+        window.location.href = href;
+      }, 420);
+    });
+  });
+
+  window.addEventListener("pageshow", () => {
+    body.classList.remove("is-leaving");
+    body.classList.remove("menu-open");
+    if (overlay) overlay.classList.remove("is-active");
+  });
+});
+</script>
+
+</body>
+</html>
